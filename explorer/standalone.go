@@ -91,18 +91,18 @@ type tableNames struct {
 	blocks, txs, addrs, tokens, transfers, logs, itxs, contracts, balances string
 	dexOrders, dexTrades, dexMarkets, dexPools, dexSwaps                   string
 	// tokenAddrCol is the column to filter on for "find token by address".
-	// luxfi/indexer evm_tokens uses "address"; Blockscout-legacy tokens
+	// lux.network/indexer evm_tokens uses "address"; Blockscout-legacy tokens
 	// table uses "contract_address". detectTables() sets this based on
 	// which schema is live.
 	tokenAddrCol string
 
-	// addrTxCol is the per-address transaction count column: luxfi/indexer
+	// addrTxCol is the per-address transaction count column: lux.network/indexer
 	// evm_addresses spells it "tx_count", Blockscout-legacy addresses
 	// "transactions_count".
 	addrTxCol string
 
 	// balTokenCol / transferTokenCol are the "which token" columns on the
-	// balances and transfers tables. luxfi/indexer spells both
+	// balances and transfers tables. lux.network/indexer spells both
 	// "token_address"; Blockscout-legacy spells them
 	// "token_contract_address_hash". Empty means the table is absent or
 	// its shape is unknown — the caller must then report unavailable
@@ -111,7 +111,7 @@ type tableNames struct {
 
 	// transferToCol / transferTypeCol are the recipient and token-kind
 	// columns on the transfers table, spelled "to_addr"/"token_type" by
-	// luxfi/indexer and "to_address_hash"/"token_type" by Blockscout-legacy.
+	// lux.network/indexer and "to_address_hash"/"token_type" by Blockscout-legacy.
 	transferToCol, transferTypeCol string
 
 	// instances is the per-item table evm_token_instances, which holds the
@@ -342,7 +342,7 @@ func (s *StandaloneServer) detectColumn(table string, names ...string) string {
 }
 
 // ensureContractsTable creates evm_smart_contracts if it doesn't yet exist.
-// The luxfi/indexer evm pipeline (evm/indexer.go) doesn't allocate this
+// The lux.network/indexer evm pipeline (evm/indexer.go) doesn't allocate this
 // table — it's verifier-driven, populated when the operator POSTs source
 // code via /smart-contracts/{addr}/verify. Schema mirrors the Postgres
 // migration shape (migrations/001_initial_schema.sql) trimmed for SQLite.
@@ -745,7 +745,7 @@ func (s *StandaloneServer) txLogs(r *http.Request) (any, int) {
 
 func (s *StandaloneServer) listAddrs(r *http.Request) (any, int) {
 	// Sort by whichever tx-count column this schema actually has:
-	// luxfi/indexer evm_addresses spells it `tx_count`, Blockscout-legacy
+	// lux.network/indexer evm_addresses spells it `tx_count`, Blockscout-legacy
 	// `addresses` spells it `transactions_count`. Naming one of the two
 	// unconditionally made the ORDER BY reference a column that does not
 	// exist, and the error was swallowed into an empty page below — so
@@ -1646,7 +1646,7 @@ func (s *StandaloneServer) itemQuery(suffix string) string {
 		s.t.transferToCol, s.t.transferTypeCol, uri, s.t.transfers, join, s.t.transferTokenCol, suffix)
 }
 
-// formatInstance renders one item in the TokenInstance shape luxfi/explore
+// formatInstance renders one item in the TokenInstance shape lux.network/explore
 // reads.
 //
 // image_url, animation_url, metadata and thumbnails are null because we

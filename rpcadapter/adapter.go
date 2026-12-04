@@ -16,7 +16,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/luxfi/indexer/dag"
+	"lux.network/indexer/dag"
 )
 
 // Adapter is the shared JSON-RPC adapter. Every DAG chain's adapter

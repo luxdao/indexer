@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/luxfi/indexer/storage/kv"
-	"github.com/luxfi/indexer/storage/query"
+	"lux.network/indexer/storage/kv"
+	"lux.network/indexer/storage/query"
 )
 
 func TestUnifiedStore(t *testing.T) {

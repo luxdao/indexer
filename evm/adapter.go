@@ -29,9 +29,9 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/luxfi/indexer/chain"
-	"github.com/luxfi/indexer/evm/transport"
-	"github.com/luxfi/indexer/storage"
+	"lux.network/indexer/chain"
+	"lux.network/indexer/evm/transport"
+	"lux.network/indexer/storage"
 )
 
 const (

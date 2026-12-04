@@ -1,7 +1,7 @@
 // Copyright (c) 2025 Lux Industries Inc
 // SPDX-License-Identifier: MIT
 
-// Package kv provides a unified key-value storage layer using github.com/luxfi/database.
+// Package kv provides a unified key-value storage layer using lux.network/database.
 // This allows the indexer to share the same database interface as the Lux node,
 // enabling in-process mode where indexer can use the node's ZapDB directly.
 package kv
@@ -12,10 +12,10 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/luxfi/database"
-	"github.com/luxfi/database/memdb"
-	"github.com/luxfi/database/prefixdb"
-	"github.com/luxfi/database/zapdb"
+	"lux.network/database"
+	"lux.network/database/memdb"
+	"lux.network/database/prefixdb"
+	"lux.network/database/zapdb"
 )
 
 // Prefixes for different data types in the KV store
@@ -44,7 +44,7 @@ type Config struct {
 	Prefix []byte
 }
 
-// Store wraps a luxfi/database.Database with indexer-specific functionality
+// Store wraps a lux.network/database.Database with indexer-specific functionality
 type Store struct {
 	db     database.Database
 	prefix []byte

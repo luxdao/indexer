@@ -19,7 +19,7 @@ import (
 	"path/filepath"
 	"syscall"
 
-	"github.com/luxfi/indexer/daemon"
+	"lux.network/indexer/daemon"
 )
 
 var version = "dev"

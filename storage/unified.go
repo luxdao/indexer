@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 
 // Package storage provides unified storage with two layers:
-//   - KV Layer: Fast key-value storage using github.com/luxfi/database
+//   - KV Layer: Fast key-value storage using lux.network/database
 //   - Query Layer: SQL/Graph queries for indexed data
 //
 // Default backend is SQLite. Use build tags for other backends:
@@ -20,9 +20,9 @@ import (
 	"os"
 	"sync"
 
-	"github.com/luxfi/database"
-	"github.com/luxfi/indexer/storage/kv"
-	"github.com/luxfi/indexer/storage/query"
+	"lux.network/database"
+	"lux.network/indexer/storage/kv"
+	"lux.network/indexer/storage/query"
 )
 
 // UnifiedConfig configures the unified storage
@@ -143,7 +143,7 @@ func (u *Unified) QueryEngine() query.Engine {
 	return u.query
 }
 
-// Database returns the underlying luxfi/database.Database
+// Database returns the underlying lux.network/database.Database
 func (u *Unified) Database() database.Database {
 	return u.kv.Database()
 }

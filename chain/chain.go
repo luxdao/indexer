@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 
 // Package chain provides shared linear chain indexing for LUX chains (P).
-// Based on luxfi/consensus/engine/chain/block - single parent per block.
+// Based on lux.network/consensus/engine/chain/block - single parent per block.
 package chain
 
 import (
@@ -17,7 +17,7 @@ import (
 	"github.com/gorilla/mux"
 	"github.com/gorilla/websocket"
 
-	"github.com/luxfi/indexer/storage"
+	"lux.network/indexer/storage"
 )
 
 // ChainType identifies the linear chain
@@ -39,7 +39,7 @@ type Config struct {
 	DataDir      string // For default storage
 }
 
-// Block represents a linear chain block (from luxfi/consensus)
+// Block represents a linear chain block (from lux.network/consensus)
 // Single parent only (linear chain structure)
 type Block struct {
 	ID        string                 `json:"id"`

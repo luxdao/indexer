@@ -348,7 +348,7 @@ func formatInternalTx(t map[string]any) map[string]any {
 // formatLog formats a log row.
 //
 // Column-spelling variants:
-//   - luxfi/indexer evm_logs:  topic0/topic1/topic2/topic3, log_index, tx_hash
+//   - lux.network/indexer evm_logs:  topic0/topic1/topic2/topic3, log_index, tx_hash
 //   - Blockscout-legacy logs:  first_topic/.../fourth_topic, index, transaction_hash
 //
 // Fall through both sets so the response shape works against either.
@@ -425,13 +425,13 @@ func idBase(s string) int {
 //
 // `total` carries the amount for a fungible token and the item id for an
 // NFT, which is why its shape follows the token type rather than being one
-// fixed set of keys — the same split luxfi/explore reads as Erc20TotalPayload
+// fixed set of keys — the same split lux.network/explore reads as Erc20TotalPayload
 // / Erc721TotalPayload / Erc1155TotalPayload. An ERC-721 row has no amount
 // worth printing (it is always one) and an id that is the whole point; an
 // ERC-20 row is the reverse. Flattening the two into an amount-shaped
 // payload is what turned every NFT movement into an identical row.
 func formatTokenTransfer(t map[string]any) map[string]any {
-	// Column-spelling variants between luxfi/indexer evm_token_transfers
+	// Column-spelling variants between lux.network/indexer evm_token_transfers
 	// ("tx_hash", "value") and Blockscout-legacy ("transaction_hash",
 	// "amount"). Fall through both so the response works against either.
 	kind, _ := col(t, "token_type", "type").(string)
@@ -462,13 +462,13 @@ func formatTokenTransfer(t map[string]any) map[string]any {
 
 // formatToken formats a token row.
 //
-// Emitted key names are the TokenInfo contract in luxfi/explore
+// Emitted key names are the TokenInfo contract in lux.network/explore
 // (types/api/token.ts), the only consumer of this surface. It reads
 // address_hash/holders_count; the earlier address/holders spelling keyed every
 // row of the tokens table on undefined and crashed the page.
 func formatToken(t map[string]any) map[string]any {
 	// Input schema variants:
-	//   - luxfi/indexer evm_tokens:        column "address",   "token_type"
+	//   - lux.network/indexer evm_tokens:        column "address",   "token_type"
 	//   - Blockscout legacy tokens:        "contract_address", "type"
 	//   - blockscout-derivative variants:  "contract_addr", "created_contract_address_hash",
 	//                                      "address_hash"
@@ -482,7 +482,7 @@ func formatToken(t map[string]any) map[string]any {
 		"decimals":     fmtNum(t["decimals"]),
 		"type":         col(t, "token_type", "type"),
 		// Counted from the balance rows by tokenSelect, falling back to the
-		// stored column on schemas that maintain it. luxfi/indexer never
+		// stored column on schemas that maintain it. lux.network/indexer never
 		// writes evm_tokens.holder_count, so reading it alone printed
 		// "Holders 0" over a populated holder list. Absent => null, so the
 		// page can say "unknown" instead of asserting nobody holds it.
@@ -538,7 +538,7 @@ func formatContract(c map[string]any) map[string]any {
 // is_contract resolution order, most authoritative first:
 //  1. boolean column `is_contract` (the indexer's address upsert
 //     populates this via the per-block eth_getCode resolve loop in
-//     luxfi/indexer#10).
+//     lux.network/indexer#10).
 //  2. non-empty contract_code / code column (legacy Postgres shape).
 //
 // EOAs end up as false in both — no false positives.

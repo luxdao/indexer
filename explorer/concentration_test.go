@@ -8,7 +8,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/luxfi/indexer/explorer/testutil"
+	"lux.network/indexer/explorer/testutil"
 )
 
 func TestGiniCoefficient(t *testing.T) {

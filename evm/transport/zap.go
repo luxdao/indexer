@@ -15,7 +15,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/luxfi/zap"
+	"lux.network/zap"
 )
 
 // ZAP message types for RPC over the wire protocol.
@@ -47,7 +47,7 @@ var (
 	ErrZAPConnFailed = errors.New("zap transport: connection failed")
 )
 
-// ZAP implements Transport over the luxfi/zap binary wire protocol.
+// ZAP implements Transport over the lux.network/zap binary wire protocol.
 // Maintains a persistent TCP connection with request/response correlation.
 type ZAP struct {
 	addr     string // ZAP TCP address (host:port)

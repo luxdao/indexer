@@ -2,7 +2,7 @@
 
 # Explorer
 
-[![Open in Hanzo](https://hanzo.app/badges/open-in-hanzo.svg)](https://hanzo.app/dev/open?repo=github.com/luxfi/indexer&ref=main&action=open) [![Edit with Hanzo](https://hanzo.app/badges/edit-with-hanzo.svg)](https://hanzo.app/dev/open?repo=github.com/luxfi/indexer&ref=main&action=edit) [![Deploy with Hanzo](https://hanzo.app/badges/deploy-with-hanzo.svg)](https://hanzo.app/dev/open?repo=github.com/luxfi/indexer&ref=main&action=deploy)
+[![Open in Hanzo](https://hanzo.app/badges/open-in-hanzo.svg)](https://hanzo.app/dev/open?repo=lux.network/indexer&ref=main&action=open) [![Edit with Hanzo](https://hanzo.app/badges/edit-with-hanzo.svg)](https://hanzo.app/dev/open?repo=lux.network/indexer&ref=main&action=edit) [![Deploy with Hanzo](https://hanzo.app/badges/deploy-with-hanzo.svg)](https://hanzo.app/dev/open?repo=lux.network/indexer&ref=main&action=deploy)
 
 Single-binary block explorer for EVM and multi-chain networks. Indexes, serves API, embeds frontend. Zero external dependencies.
 
@@ -222,9 +222,9 @@ go test ./storage/...          # Storage backends
 
 ## Related
 
-- [`luxfi/explore`](https://github.com/luxfi/explore) — Frontend (Next.js, targets this API)
-- [`luxfi/explorer-v1`](https://github.com/luxfi/explorer-v1) — Legacy Elixir stack (archived, targets same frontend)
-- [`luxfi/explorer-rs`](https://github.com/luxfi/explorer-rs) — Rust services (optional staticlib for CGO linking)
+- [`lux.network/explore`](https://github.com/luxdao/explore) — Frontend (Next.js, targets this API)
+- [`lux.network/explorer-v1`](https://github.com/luxdao/explorer-v1) — Legacy Elixir stack (archived, targets same frontend)
+- [`lux.network/explorer-rs`](https://github.com/luxdao/explorer-rs) — Rust services (optional staticlib for CGO linking)
 
 ## License
 

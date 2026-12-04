@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/luxfi/indexer/explorer/testutil"
+	"lux.network/indexer/explorer/testutil"
 )
 
 // seedDex inserts DEX test data: orders, trades, market stats, pools, swaps.

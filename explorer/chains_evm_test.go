@@ -12,7 +12,7 @@ import (
 	"time"
 
 	"github.com/gorilla/websocket"
-	"github.com/luxfi/indexer/explorer/testutil"
+	"lux.network/indexer/explorer/testutil"
 )
 
 // chainDef holds the configuration for one EVM/DEX chain under test.

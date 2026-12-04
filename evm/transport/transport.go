@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 
 // Package transport provides pluggable RPC transports for the EVM indexer.
-// Two implementations: HTTP JSON-RPC (standard) and ZAP (luxfi/zap binary wire protocol).
+// Two implementations: HTTP JSON-RPC (standard) and ZAP (lux.network/zap binary wire protocol).
 // ZAP is auto-selected when the endpoint matches a luxd node pattern.
 package transport
 

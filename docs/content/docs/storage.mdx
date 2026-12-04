@@ -15,7 +15,7 @@ The Lux Indexer supports multiple storage backends through a two-layer architect
 │  (Combines KV + Query layers)           │
 ├────────────────────┬────────────────────┤
 │     KV Layer       │    Query Layer     │
-│  (luxfi/database)  │    (SQL/Graph)     │
+│  (lux.network/database)  │    (SQL/Graph)     │
 ├────────────────────┼────────────────────┤
 │    BadgerDB v4     │  SQLite/Postgres   │
 └────────────────────┴────────────────────┘
@@ -23,10 +23,10 @@ The Lux Indexer supports multiple storage backends through a two-layer architect
 
 ## KV Layer
 
-Fast key-value storage using `github.com/luxfi/database` (BadgerDB v4):
+Fast key-value storage using `lux.network/database` (BadgerDB v4):
 
 ```go
-import "github.com/luxfi/indexer/storage/kv"
+import "lux.network/indexer/storage/kv"
 
 // Standalone mode
 store, err := kv.New(kv.Config{
@@ -65,7 +65,7 @@ Data is isolated using prefixes:
 SQL/Graph interface for complex queries:
 
 ```go
-import "github.com/luxfi/indexer/storage/query"
+import "lux.network/indexer/storage/query"
 
 engine, err := query.New(query.Config{
     Backend: query.BackendSQLite,
@@ -109,7 +109,7 @@ go build -tags postgres ./...
 Combines both layers with dual-write support:
 
 ```go
-import "github.com/luxfi/indexer/storage"
+import "lux.network/indexer/storage"
 
 // Create unified store
 store, err := storage.NewUnified(storage.DefaultUnifiedConfig("/path/to/data"))

@@ -2,7 +2,7 @@
 # Redeploy all 3 per-network unified explorer pods on lux-k8s.
 #
 # Prerequisite: doctl auth init && kubectl config use-context do-sfo3-lux-k8s
-# Image:        ghcr.io/luxfi/indexer:main (built from this commit)
+# Image:        oci.hanzo.ai/luxdao/indexer:main (built from this commit)
 # Network ns:   lux-mainnet, lux-testnet, lux-devnet
 #
 # This script is idempotent. Run it after a new image is published; existing
@@ -11,7 +11,7 @@ set -euo pipefail
 
 CONTEXT=${KUBE_CONTEXT:-do-sfo3-lux-k8s}
 MANIFEST_DIR=${MANIFEST_DIR:-$(cd "$(dirname "$0")/../../../universe/k8s/lux-explorer" && pwd)}
-IMAGE=${IMAGE:-ghcr.io/luxfi/indexer:main}
+IMAGE=${IMAGE:-oci.hanzo.ai/luxdao/indexer:main}
 
 echo "==> Context:   $CONTEXT"
 echo "==> Manifests: $MANIFEST_DIR"

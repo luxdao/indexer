@@ -10,7 +10,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/luxfi/indexer/storage"
+	"lux.network/indexer/storage"
 )
 
 // str coerces a scanned SQL value (string or []byte) to a string for assertions.

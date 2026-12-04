@@ -4,7 +4,7 @@
 // Package identity provides the I-Chain adapter for the DAG indexer.
 package identity
 
-import "github.com/luxfi/indexer/rpcadapter"
+import "lux.network/indexer/rpcadapter"
 
 const (
 	DefaultPort     = 5100

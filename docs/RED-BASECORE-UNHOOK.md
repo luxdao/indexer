@@ -1,6 +1,6 @@
 # RED TEAM REPORT: base/core Unhook (commit 4256313)
 
-**Scope**: `luxfi/indexer@main` commit `4256313` — replace `hanzoai/base/core` with `chi/v5` + stdlib
+**Scope**: `lux.network/indexer@main` commit `4256313` — replace `hanzoai/base/core` with `chi/v5` + stdlib
 **Date**: 2026-04-12
 **Reviewer**: Red (adversarial)
 **Target**: 10 files, 37 handlers converted, `explorer/` package
@@ -166,7 +166,7 @@ SQLite, not Base DB". This is correct for chain data, but these collections
 stored *user* data, not chain data. If any frontend calls these endpoints, those
 features are now broken.
 
-**Verification**: Grepped `luxfi/explore` (frontend repo not available locally).
+**Verification**: Grepped `lux.network/explore` (frontend repo not available locally).
 The endpoints were Base-native CRUD on `/api/collections/explorer_watchlist/records`
 etc., not on `/v1/explorer/*`. Since the explorer binary (`cmd/explorer/main.go`)
 uses `StandaloneServer` (not the Service+chi path), these collections were only
@@ -221,7 +221,7 @@ struct values that are guaranteed JSON-serializable.
 
 ### Vector 4: External callers of removed Register(core.App, Config)
 **Status**: CLEAR
-- Grepped entire `luxfi/indexer` repo: zero calls to `explorer.Register(` or `explorer.MustRegister(`.
+- Grepped entire `lux.network/indexer` repo: zero calls to `explorer.Register(` or `explorer.MustRegister(`.
 - `cmd/explorer/main.go` uses `NewStandaloneServer`, not the Service path.
 - The Service path is only used in tests. No external breakage.
 

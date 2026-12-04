@@ -4,7 +4,7 @@
 // Package mpc provides the M-Chain adapter for the DAG indexer.
 package mpc
 
-import "github.com/luxfi/indexer/rpcadapter"
+import "lux.network/indexer/rpcadapter"
 
 const (
 	DefaultPort     = 5200

@@ -127,7 +127,7 @@ func decodeTransfers(l Log, ts time.Time) []TokenTransfer {
 }
 
 // Token type spellings. Hyphenated, because that is what the API emits and
-// what luxfi/explore's TokenType union reads.
+// what lux.network/explore's TokenType union reads.
 const (
 	TypeERC20   = "ERC-20"
 	TypeERC721  = "ERC-721"

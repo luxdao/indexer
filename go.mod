@@ -1,4 +1,4 @@
-module github.com/luxfi/indexer
+module lux.network/indexer
 
 go 1.27.1
 
@@ -10,9 +10,9 @@ require (
 	github.com/hanzoai/csqlite v0.1.2
 	github.com/hanzoai/replicate v0.6.0
 	github.com/lib/pq v1.12.1
-	github.com/luxfi/age v1.6.0
-	github.com/luxfi/database v1.21.1
-	github.com/luxfi/zap v1.2.6
+	lux.network/age v1.6.1
+	lux.network/database v1.21.6
+	lux.network/zap v1.2.12
 	github.com/onsi/ginkgo/v2 v2.28.1
 	github.com/onsi/gomega v1.39.1
 	golang.org/x/crypto v0.54.0
@@ -68,19 +68,19 @@ require (
 	github.com/klauspost/cpuid/v2 v2.3.0 // indirect
 	github.com/klauspost/crc32 v1.3.0 // indirect
 	github.com/lmittmann/tint v1.1.3 // indirect
-	github.com/luxfi/accel v1.2.4 // indirect
-	github.com/luxfi/cache v1.3.1 // indirect
-	github.com/luxfi/compress v0.1.1 // indirect
-	github.com/luxfi/concurrent v0.1.1 // indirect
-	github.com/luxfi/crypto v1.20.2 // indirect
-	github.com/luxfi/ids v1.3.2 // indirect
-	github.com/luxfi/log v1.4.3 // indirect
-	github.com/luxfi/math v1.5.1 // indirect
-	github.com/luxfi/math/big v0.1.0 // indirect
-	github.com/luxfi/mdns v0.1.1 // indirect
-	github.com/luxfi/metric v1.8.1 // indirect
-	github.com/luxfi/mock v0.1.1 // indirect
-	github.com/luxfi/zapdb v1.9.0 // indirect
+	lux.network/accel v1.3.4 // indirect
+	lux.network/cache v1.3.6 // indirect
+	lux.network/compress v0.1.4 // indirect
+	lux.network/concurrent v0.1.3 // indirect
+	lux.network/crypto v1.20.14 // indirect
+	lux.network/ids v1.3.5 // indirect
+	lux.network/log v1.6.4 // indirect
+	lux.network/math v1.5.4 // indirect
+	lux.network/math/big v0.1.1 // indirect
+	lux.network/mdns v0.2.2 // indirect
+	lux.network/metric v1.11.4 // indirect
+	lux.network/mock v0.2.1 // indirect
+	lux.network/zapdb v1.10.8 // indirect
 	github.com/magefile/mage v1.14.0 // indirect
 	github.com/markusmobius/go-dateparser v1.2.4 // indirect
 	github.com/mattn/go-colorable v0.1.14 // indirect

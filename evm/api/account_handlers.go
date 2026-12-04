@@ -9,7 +9,7 @@ import (
 	"strconv"
 
 	"github.com/gorilla/mux"
-	"github.com/luxfi/indexer/evm/account"
+	"lux.network/indexer/evm/account"
 )
 
 // AccountAPI provides HTTP handlers for user account endpoints.

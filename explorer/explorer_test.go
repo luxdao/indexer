@@ -15,7 +15,7 @@ import (
 	"testing"
 
 	"github.com/go-chi/chi/v5"
-	"github.com/luxfi/indexer/explorer/testutil"
+	"lux.network/indexer/explorer/testutil"
 )
 
 func testLogger() *slog.Logger {

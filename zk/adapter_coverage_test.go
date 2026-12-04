@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/luxfi/indexer/dag"
+	"lux.network/indexer/dag"
 )
 
 // TestParseVertexInvalidTransfers tests vertex with malformed transfers

@@ -14,8 +14,8 @@ test-coverage:
 	go tool cover -html=coverage.out -o coverage.html
 
 docker:
-	docker build -t ghcr.io/luxfi/indexer:$(VERSION) .
-	docker tag ghcr.io/luxfi/indexer:$(VERSION) ghcr.io/luxfi/indexer:latest
+	docker build -t oci.hanzo.ai/luxdao/indexer:$(VERSION) .
+	docker tag oci.hanzo.ai/luxdao/indexer:$(VERSION) oci.hanzo.ai/luxdao/indexer:latest
 
 lint:
 	golangci-lint run ./...

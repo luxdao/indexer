@@ -15,8 +15,8 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/luxfi/indexer/chain"
-	"github.com/luxfi/indexer/storage"
+	"lux.network/indexer/chain"
+	"lux.network/indexer/storage"
 )
 
 const (

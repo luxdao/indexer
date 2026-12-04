@@ -6,10 +6,10 @@ Single-binary block explorer. Indexes EVM and multi-chain networks, serves explo
 
 ## Package Information
 
-- **Module**: `github.com/luxfi/explorer`
+- **Module**: `lux.network/explorer`
 - **Binary**: `explorer` (NOT `lux-explorer`)
 - **Go**: 1.26.1
-- **Image**: `ghcr.io/luxfi/explorer`
+- **Image**: `oci.hanzo.ai/luxdao/explorer`
 
 ## Architecture
 
@@ -38,7 +38,7 @@ explorer (single binary)
 Every SQLite WAL write is streamed to S3, encrypted with post-quantum cryptography:
 
 - **Algorithm**: ML-KEM-768 + X25519 hybrid (NIST FIPS 203)
-- **Library**: `luxfi/age` v1.4.0
+- **Library**: `lux.network/age` v1.4.0
 - **Transport**: `hanzoai/replicate` WAL streaming
 - **Chunk size**: 64KB ChaCha20-Poly1305 AEAD per chunk
 - **Forward secrecy**: fresh ephemeral keys per WAL segment
@@ -223,9 +223,9 @@ go test ./storage/...            # Storage backends
 |---------|---------|
 | `hanzoai/base` | HTTP server, collections, SSE, IAM |
 | `hanzoai/replicate` | SQLite WAL streaming to S3 |
-| `luxfi/age` | PQ encryption (ML-KEM-768 + X25519) |
-| `luxfi/database` | ZapDB KV wrapper |
-| `luxfi/zap` | Zero-copy wire protocol |
+| `lux.network/age` | PQ encryption (ML-KEM-768 + X25519) |
+| `lux.network/database` | ZapDB KV wrapper |
+| `lux.network/zap` | Zero-copy wire protocol |
 
 ## What This Replaced
 

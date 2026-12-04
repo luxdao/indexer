@@ -24,7 +24,7 @@ import (
 // printed as 0 while the chain said otherwise.
 //
 // The fixtures in testutil build the Blockscout-legacy schema. Production
-// runs the luxfi/indexer `evm_*` schema, which spells several columns
+// runs the lux.network/indexer `evm_*` schema, which spells several columns
 // differently — and that difference is precisely what the API got wrong,
 // so these tests build the evm_* shape directly.
 

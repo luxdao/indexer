@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/luxfi/indexer/chain"
+	"lux.network/indexer/chain"
 )
 
 // TestParseBlockTxIDs verifies transaction IDs are extracted from block

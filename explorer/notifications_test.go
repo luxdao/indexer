@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/luxfi/indexer/explorer/testutil"
+	"lux.network/indexer/explorer/testutil"
 )
 
 func TestNotificationWorker_RegisterUnregister(t *testing.T) {

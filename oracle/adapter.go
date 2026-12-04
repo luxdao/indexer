@@ -4,7 +4,7 @@
 // Package oracle provides the O-Chain adapter for the DAG indexer.
 package oracle
 
-import "github.com/luxfi/indexer/rpcadapter"
+import "lux.network/indexer/rpcadapter"
 
 const (
 	DefaultPort     = 5300

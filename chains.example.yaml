@@ -3,7 +3,7 @@
 # Scale: tested with 200+ chains concurrently, ~2MB RAM per idle chain.
 #
 # Frontend brand, per-chain graph schemas, and cross-explorer link lists
-# are read by the unified luxfi/explorer binary — extra YAML fields on
+# are read by the unified lux.network/explorer binary — extra YAML fields on
 # this file are silently ignored by indexerd.
 
 data_dir: ${DATA_DIR:-~/.explorer/data}

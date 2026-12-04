@@ -17,7 +17,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/luxfi/indexer/explorer/testutil"
+	"lux.network/indexer/explorer/testutil"
 )
 
 // ==========================================================================

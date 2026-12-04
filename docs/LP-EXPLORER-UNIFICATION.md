@@ -1,10 +1,10 @@
-# Explorer unification — `luxfi/explorer`
+# Explorer unification — `lux.network/explorer`
 
 Target: one binary, one Docker image, one deploy — serving the indexer +
 graph + frontend for any number of chains (Lux, Zoo, Hanzo, SPC, Pars,
 local 1337s, and white-label tenants), white-labeled by hostname at the ingress.
 
-Owner: `lux/cli` drives config; `luxfi/explorer` is the runtime.
+Owner: `lux/cli` drives config; `lux.network/explorer` is the runtime.
 
 ## Current state (as of this doc)
 
@@ -20,14 +20,14 @@ Owner: `lux/cli` drives config; `luxfi/explorer` is the runtime.
 
 ### 1. Rename & relocate
 
-Move `lux/indexer/cmd/explorer/` → new repo `luxfi/explorer`. Keep
+Move `lux/indexer/cmd/explorer/` → new repo `lux.network/explorer`. Keep
 `lux/indexer/` as the pure indexer library (chain-agnostic ingestion
-primitives) that `luxfi/explorer` depends on.
+primitives) that `lux.network/explorer` depends on.
 
 ### 2. Merge graph engine in-process
 
 `lux/graph/engine` + `lux/graph/indexer` become modules imported by
-`luxfi/explorer` main.go. The GraphQL handler mounts on
+`lux.network/explorer` main.go. The GraphQL handler mounts on
 `/v1/graph/{chain}/*`. No second binary, no second deploy.
 
 ### 3. Disconnect Hanzo Base
@@ -79,7 +79,7 @@ Default apps:
 | App | Repo | Port base |
 |---|---|---|
 | luxd (chain) | `lux/node` | 9650 + i |
-| explorer | `luxfi/explorer` | 3001 |
+| explorer | `lux.network/explorer` | 3001 |
 | bridge | `lux/bridge` | 3002 |
 | exchange | `liquidity/app` | 3003 |
 | safe | `lux/safe` | 3004 |
@@ -107,7 +107,7 @@ merged binary, production is one Deployment in `lux-k8s`:
 1. ✅ FE stateless SSR (`lux/explore@275285e26`)
 2. Disconnect `hanzoai/base/core` (this repo, 7 files, ~3 days)
 3. Merge `lux/graph/engine` into `cmd/explorer/main.go` (~1 day)
-4. Rename to `luxfi/explorer` on GitHub; update `lux/cli` import
+4. Rename to `lux.network/explorer` on GitHub; update `lux/cli` import
 5. Static-export `lux/explore`, embed via `go:embed`
 6. `lux dev stack` subcommand in `lux/cli`
 7. Production: swap lux-k8s Deployment to the unified image
@@ -115,6 +115,6 @@ merged binary, production is one Deployment in `lux-k8s`:
 ## What we delete on completion
 
 - `lux/graph/cmd/graph/` (engine code stays in `lux/graph/engine/`)
-- `lux/indexer/cmd/explorer/` (moves to `luxfi/explorer`)
+- `lux/indexer/cmd/explorer/` (moves to `lux.network/explorer`)
 - `hanzoai/base/core` dep in indexer
 - Individual Dockerfiles for each branded explorer (one image covers them all)

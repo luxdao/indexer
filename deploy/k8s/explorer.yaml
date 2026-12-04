@@ -25,7 +25,7 @@ spec:
         fsGroup: 65532
       containers:
         - name: explorer
-          image: ghcr.io/luxfi/indexer:main
+          image: oci.hanzo.ai/luxdao/indexer:main
           args:
             - --config=/etc/explorer/chains.yaml
           ports:

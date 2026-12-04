@@ -13,8 +13,8 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/luxfi/indexer/dag"
-	"github.com/luxfi/indexer/storage"
+	"lux.network/indexer/dag"
+	"lux.network/indexer/storage"
 )
 
 const (
@@ -25,7 +25,7 @@ const (
 )
 
 // QuasarCert is the dual consensus finality certificate.
-// Matches github.com/luxfi/consensus/protocol/quasar.QuasarCert.
+// Matches lux.network/consensus/protocol/quasar.QuasarCert.
 //
 // Two verification paths:
 //  1. BLS aggregate (48 bytes) — classical fast-path consensus (BLS12-381)

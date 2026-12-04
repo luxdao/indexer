@@ -1,7 +1,7 @@
 // Package daemon is the chain-indexer bootstrap: it owns the per-chain
 // indexers and the /v1/indexer/* HTTP API. The standalone indexerd binary
 // (cmd/indexerd) is the only consumer in this repo. The unified
-// luxfi/explorer binary imports it directly to compose indexer + graph +
+// lux.network/explorer binary imports it directly to compose indexer + graph +
 // frontend into a single Go binary.
 package daemon
 
@@ -29,7 +29,7 @@ type ChainConfig struct {
 
 // Config is the top-level chain-indexer configuration. Extra YAML fields
 // (frontend brand, graph schemas, etc.) are accepted and ignored — the
-// unified luxfi/explorer binary owns those concerns.
+// unified lux.network/explorer binary owns those concerns.
 type Config struct {
 	DataDir  string        `yaml:"data_dir"`
 	HTTPAddr string        `yaml:"http_addr"`

@@ -15,8 +15,8 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/luxfi/indexer/dag"
-	"github.com/luxfi/indexer/storage"
+	"lux.network/indexer/dag"
+	"lux.network/indexer/storage"
 )
 
 const (

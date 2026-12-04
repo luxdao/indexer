@@ -16,7 +16,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/luxfi/indexer/storage"
+	"lux.network/indexer/storage"
 )
 
 // TestConfig holds E2E test configuration

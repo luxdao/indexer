@@ -16,7 +16,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/luxfi/zap"
+	"lux.network/zap"
 )
 
 // --- HTTP Transport Tests ---

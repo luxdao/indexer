@@ -4,7 +4,7 @@
 // Package relay provides the R-Chain adapter for the DAG indexer.
 package relay
 
-import "github.com/luxfi/indexer/rpcadapter"
+import "lux.network/indexer/rpcadapter"
 
 const (
 	DefaultPort     = 5400

@@ -18,7 +18,7 @@ import (
 	"github.com/gorilla/mux"
 	"github.com/gorilla/websocket"
 
-	"github.com/luxfi/indexer/storage"
+	"lux.network/indexer/storage"
 )
 
 // Config for EVM indexer
@@ -152,7 +152,7 @@ func (idx *Indexer) fetchGenesis(ctx context.Context) (string, error) {
 }
 
 // Subscriber returns the indexer's internal WebSocket subscriber so an
-// embedder (e.g. luxfi/explorer) can install a Subscriber.OnBroadcast
+// embedder (e.g. lux.network/explorer) can install a Subscriber.OnBroadcast
 // callback to bridge block events into its own pub/sub fabric.
 //
 // Returns nil if the indexer was constructed without an internal
@@ -1365,14 +1365,14 @@ func (idx *Indexer) processBlockEvent(ctx context.Context, event NodeEvent) erro
 //
 // `OnBroadcast` is an optional callback fired on every
 // BroadcastBlock / BroadcastTransaction. It lets an enclosing process
-// — e.g. luxfi/explorer which embeds this indexer as a library — re-
+// — e.g. lux.network/explorer which embeds this indexer as a library — re-
 // publish the same events to its own pub/sub fabric (SSE channels,
 // gRPC streams, NATS, etc.) without touching the indexer's own
 // WebSocket flow.
 //
 // The callback is invoked synchronously from the indexing goroutine,
 // so implementations must NOT block on slow consumers (use a buffered
-// channel + drop-on-full, the way luxfi/explorer's SSE registry does).
+// channel + drop-on-full, the way lux.network/explorer's SSE registry does).
 //
 // Zero-value (nil) is a no-op: existing WebSocket subscribers see no
 // change, and the indexer keeps working standalone.

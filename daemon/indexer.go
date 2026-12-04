@@ -14,10 +14,10 @@ import (
 	"time"
 
 	"github.com/hanzoai/replicate"
-	"github.com/luxfi/age"
-	"github.com/luxfi/indexer/evm"
-	"github.com/luxfi/indexer/explorer"
-	"github.com/luxfi/indexer/storage"
+	"lux.network/age"
+	"lux.network/indexer/evm"
+	"lux.network/indexer/explorer"
+	"lux.network/indexer/storage"
 )
 
 // RunIndexers spawns one chain-indexer goroutine per enabled chain in cfg.
@@ -100,7 +100,7 @@ func runChain(ctx context.Context, baseDir string, chain ChainConfig) {
 	}
 }
 
-// startReplicate streams a chain's SQLite WAL to S3, PQ-encrypted via luxfi/age.
+// startReplicate streams a chain's SQLite WAL to S3, PQ-encrypted via lux.network/age.
 // S3 path includes the chain slug for isolation: {prefix}/{slug}/.
 // Returns a no-op stop function when REPLICATE_S3_ENDPOINT is not set.
 func startReplicate(dbPath, slug string) func() {

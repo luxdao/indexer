@@ -16,7 +16,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/luxfi/indexer/storage"
+	"lux.network/indexer/storage"
 )
 
 // seats stands in for an RPC Service spread over several nodes, some of them

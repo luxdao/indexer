@@ -1,5 +1,5 @@
-# luxfi/indexer — standalone chain-indexer daemon.
-# The unified explorer + graph live in luxfi/explorer and luxfi/graph.
+# lux.network/indexer — standalone chain-indexer daemon.
+# The unified explorer + graph live in lux.network/explorer and lux.network/graph.
 FROM golang:1.26.8-alpine AS builder
 ENV GOTOOLCHAIN=auto
 RUN apk add --no-cache gcc musl-dev sqlite-dev

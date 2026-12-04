@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 
 // Package dag provides shared DAG indexing for LUX chains (X, A, B, Q, T, Z).
-// Based on luxfi/consensus/engine/dag/vertex - multiple parents per vertex.
+// Based on lux.network/consensus/engine/dag/vertex - multiple parents per vertex.
 package dag
 
 import (
@@ -17,7 +17,7 @@ import (
 	"github.com/gorilla/mux"
 	"github.com/gorilla/websocket"
 
-	"github.com/luxfi/indexer/storage"
+	"lux.network/indexer/storage"
 )
 
 // ChainType identifies the DAG chain
@@ -44,7 +44,7 @@ type Config struct {
 	DataDir      string // For default storage, defaults to ~/.lux/indexer/<chain>
 }
 
-// Vertex represents a DAG vertex (from luxfi/consensus)
+// Vertex represents a DAG vertex (from lux.network/consensus)
 // Multiple parents allowed (DAG structure)
 type Vertex struct {
 	ID         string                 `json:"id"`

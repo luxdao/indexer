@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/luxfi/indexer/chain"
+	"lux.network/indexer/chain"
 )
 
 // TestNew tests the adapter constructor

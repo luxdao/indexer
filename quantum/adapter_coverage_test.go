@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/luxfi/indexer/dag"
+	"lux.network/indexer/dag"
 )
 
 // TestParseVertexNotFinalizedStatus tests vertex status when not finalized

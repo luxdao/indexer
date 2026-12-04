@@ -17,7 +17,7 @@ import (
 	"github.com/gorilla/mux"
 	"github.com/gorilla/websocket"
 
-	"github.com/luxfi/indexer/evm/account"
+	"lux.network/indexer/evm/account"
 )
 
 // Config for the API server
